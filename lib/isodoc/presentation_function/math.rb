@@ -11,7 +11,7 @@ module IsoDoc
       locale = @lang.to_sym
       @numfmt = Plurimath::NumberFormatter
         .new(locale, localize_number: @localizenumber,
-                     localizer_symbols: twitter_cldr_localiser_symbols)
+                     localizer_symbols: localiser_symbols)
       docxml.xpath("//m:math", MATHML).each do |f| # rubocop:disable Style/CombinableLoops
         f.parent&.parent&.name == "fmt-stem" or next
         mathml1(f, locale)
@@ -102,7 +102,7 @@ module IsoDoc
     end
 
     def explicit_number_formatter_cfg(num, fmt)
-      symbols = twitter_cldr_localiser_symbols.dup.transform_values do |v|
+      symbols = localiser_symbols.dup.transform_values do |v|
         v.is_a?(String) ? HTMLEntities.new.decode(v) : v
       end.merge(fmt)
       symbols = large_notation_fmt(symbols, num.text)
@@ -143,7 +143,7 @@ module IsoDoc
     def num_precision(num)
       precision = nil
       /\.(?!\d+e)/.match?(num) and
-        precision = twitter_cldr_localiser_symbols[:precision] ||
+        precision = localiser_symbols[:precision] ||
           # [^.]* excludes the delimiter itself, preventing polynomial
           # backtracking on strings with multiple dots.
           num.sub(/\A[^.]*\./, "").size
@@ -153,7 +153,7 @@ module IsoDoc
     def num_totaldigits(num, base = 10)
       totaldigits = nil
       /\.(?=\d+e)/.match?(num) and
-        totaldigits = twitter_cldr_localiser_symbols[:significant] ||
+        totaldigits = localiser_symbols[:significant] ||
           num_totaldigits_compute(num, base)
       totaldigits
     end
@@ -200,7 +200,7 @@ module IsoDoc
       [significant - integer_len, 0].max
     end
 
-    def twitter_cldr_localiser_symbols
+    def localiser_symbols
       {}
     end
 
