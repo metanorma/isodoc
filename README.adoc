@@ -1,0 +1,6 @@
+= isodoc (compatibility shim)
+
+The isodoc body consolidated into the https://github.com/metanorma/metanorma[metanorma]
+gem (3.0.0). This repository's main keeps the frozen pre-consolidation source and its
+full history; this branch publishes the empty compatibility shim that keeps existing
+`isodoc` pins resolving.
